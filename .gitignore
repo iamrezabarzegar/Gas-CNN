@@ -1,0 +1,56 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# ---- Secrets / local environment ----
+# The advisory rewriter reads ANTHROPIC_API_KEY from the environment. Never
+# let a local .env carrying it reach the repo.
+.env
+.env.*
+!.env.example
+
+# ---- Generated ML artefacts ----
+# Rebuild with `python ml/run_training.py`. The weights and the training report
+# are outputs, not sources; keeping them out avoids binary churn in history.
+artifacts/*.pt
+artifacts/*.json
+
+# ---- Runtime data ----
+# The SQLite database lives outside the tree by default; this catches it if
+# SPECTRA_DATA_DIR is ever pointed back in here.
+*.db
+*.db-wal
+*.db-shm
+*.log
+
+# ---- Node / web build ----
+# `web/` is an NTFS junction to C:\devstore\spectra-web so that npm never
+# reifies node_modules inside a OneDrive-synced folder. Git follows the
+# junction and tracks the source through it; these patterns keep the
+# generated parts out.
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+npm-debug.log*
+yarn-error.log*
+
+# ---- Editor / OS ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+
+.claude/
+
