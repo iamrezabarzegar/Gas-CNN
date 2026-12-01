@@ -1,6 +1,6 @@
 # SpectraNet: multi-gas optical sensing demo
 
-SpectraNet is a simulator-to-console demonstration of camera-based emission sensing. A radiative-transfer simulator renders 8-band infrared frames of a gas cell and of a turbulent stack plume for eight gases (CO, CO2, NO, NO2, SO2, CH4, NH3, H2S). A 493,441-parameter PyTorch network with a physics-decoded unmixing stage predicts which gases are present, their concentrations and an uncertainty for each. A FastAPI service runs the model on a simulated plume and streams the results to a React operator console. The repository was first called "Gas CNN Simulator"; SpectraNet is both the project name and the name of the network.
+SpectraNet is a simulator-to-console demonstration of camera-based emission sensing. A radiative-transfer simulator renders 8-band infrared frames of a gas cell and of a turbulent stack plume for eight gases (CO, CO2, NO, NO2, SO2, CH4, NH3, H2S). A 493,441-parameter PyTorch network with a physics-decoded unmixing stage predicts which gases are present, their concentrations and an uncertainty for each. A FastAPI service runs the model on a simulated plume and streams the results to a React operator console. The repository is named Gas-CNN, and its README used the working title "Gas CNN Simulator"; SpectraNet is both the project name and the name of the network.
 
 All data are simulated. The absorption coefficients are hand-set effective values, not spectroscopic data, so nothing here says how the model would do on a real camera.
 
@@ -30,7 +30,7 @@ Identification is good in the chamber; concentration estimates are rough. The re
 
 ## How it is built
 
-Python 3.11 with NumPy, SciPy and PyTorch for the physics and the model; FastAPI, SQLite, PyJWT and bcrypt for the service; React 19, TypeScript, Vite and Tailwind CSS for the console.
+Python 3.11 with NumPy and PyTorch for the physics and the model; FastAPI, SQLite, PyJWT and bcrypt for the service; React 19, TypeScript, Vite and Tailwind CSS for the console.
 
 ```
 spectra/   physics (spectral.py), scenes and camera (scene.py), sweep and dataset
@@ -100,7 +100,7 @@ Public pages: a landing page, a page on the physics of the method and limits suc
 
 Behind the sign-in: overview, live view, historical trends, alerts and thresholds, diagnostics, advisory, compliance summary, calibration lab, model studio (the training report), dataset, knowledge base, devices and audit log. A scenario switcher drives the live simulation through nine operating states: nominal, air-starved combustion, fouled burner, high-temperature NOx, SCR ammonia slip, high-sulfur fuel, upstream methane leak, over-aeration and near-zero thermal contrast.
 
-The live view, calibration lab, diagnostics and advisory use the trained model on simulated frames. The historical trends, alerts and compliance pages use 90 days of readings that the seed script generates from formulas, with three scripted incidents; the network did not produce them. The sites and devices in the seed data are fictional.
+The live view, calibration lab, diagnostics and advisory use the trained model on simulated frames. The historical trends, alerts and compliance pages use 90 days of readings that the seed script generates from formulas, with three scripted incidents; the network did not produce them. The deployments and readings in the seed data are invented, and the sites are invented as well.
 
 ![Calibration lab: the model against the known truth, and the eight optical-depth channels it receives](docs/images/calibration-lab.png)
 
