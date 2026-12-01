@@ -33,10 +33,6 @@ artifacts/*.json
 *.log
 
 # ---- Node / web build ----
-# `web/` is an NTFS junction to C:\devstore\spectra-web so that npm never
-# reifies node_modules inside a OneDrive-synced folder. Git follows the
-# junction and tracks the source through it; these patterns keep the
-# generated parts out.
 node_modules/
 dist/
 .vite/
@@ -51,6 +47,4 @@ yarn-error.log*
 Thumbs.db
 desktop.ini
 *.swp
-
-.claude/
 
