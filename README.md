@@ -47,9 +47,10 @@ artifacts/ written by ml/run_training.py, not tracked in git
 Requirements: Python 3.11 or newer and Node 20 or newer.
 
 ```bash
-pip install fastapi "uvicorn[standard]" pyjwt bcrypt \
-    python-multipart pydantic-settings torch numpy scipy
+pip install -r requirements.txt
 ```
+
+On a machine without a GPU, adding `--extra-index-url https://download.pytorch.org/whl/cpu` installs the much smaller CPU build of PyTorch.
 
 1. Check the physics (a few seconds):
 
