@@ -1,0 +1,10 @@
+# Server (FastAPI) and model code (PyTorch). Versions are the ones I ran on 11 December 2026.
+fastapi>=0.167.0
+uvicorn[standard]>=0.56.0
+pyjwt>=2.15.1
+bcrypt>=5.1.0
+python-multipart>=0.0.34
+pydantic-settings>=2.16.4
+torch>=2.15.0
+numpy>=2.4.6
+scipy>=1.17.1
